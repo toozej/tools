@@ -3,7 +3,6 @@
 .gitignore
 .github
 *.md
-LICENSE
 .env*
 .vscode
 .idea

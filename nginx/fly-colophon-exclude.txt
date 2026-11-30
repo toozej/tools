@@ -2,5 +2,6 @@
 clip2gist
 gh-dashboard
 photos-viewer
+readeck-labeler
 www2epub
 www2s

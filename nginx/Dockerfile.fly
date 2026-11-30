@@ -31,7 +31,7 @@ FROM ghcr.io/toozej/tools:unit-converter AS unit_converter
 FROM ghcr.io/toozej/tools:yaml-formatter AS yaml_formatter
 FROM ghcr.io/toozej/tools:ocr AS ocr
 FROM ghcr.io/toozej/tools:emoji-identifier AS emoji_identifier
-FROM ghcr.io/toozej/tools:exiftools AS exiftools
+FROM ghcr.io/toozej/tools:image-utils AS image_utils
 FROM ghcr.io/toozej/tools:ghissue2md AS ghissue2md
 FROM ghcr.io/toozej/tools:graphviz-visualizer AS graphviz_visualizer
 FROM ghcr.io/toozej/tools:link-extractor AS link_extractor
@@ -48,6 +48,7 @@ FROM ghcr.io/toozej/tools:xteink-wallpaper-converter AS xteink_wallpaper_convert
 FROM ghcr.io/toozej/tools:film-format-converter AS film_format_converter
 FROM ghcr.io/toozej/tools:kilo-credit-calculator AS kilo_credit_calculator
 FROM ghcr.io/toozej/tools:lightbox AS lightbox
+FROM ghcr.io/toozej/tools:memory-card-shots-estimator AS memory_card_shots_estimator
 
 FROM ghcr.io/nginx/nginx-unprivileged:stable
 
@@ -62,7 +63,7 @@ COPY --from=unit_converter /app/out/ /var/www/html/unit-converter/
 COPY --from=yaml_formatter /app/out/ /var/www/html/yaml-formatter/
 COPY --from=ocr /app/out/ /var/www/html/ocr/
 COPY --from=emoji_identifier /app/out/ /var/www/html/emoji-identifier/
-COPY --from=exiftools /app/out/ /var/www/html/exiftools/
+COPY --from=image_utils /app/out/ /var/www/html/image-utils/
 COPY --from=ghissue2md /app/out/ /var/www/html/ghissue2md/
 COPY --from=graphviz_visualizer /app/out/ /var/www/html/graphviz-visualizer/
 COPY --from=link_extractor /app/out/ /var/www/html/link-extractor/
@@ -79,5 +80,6 @@ COPY --from=xteink_wallpaper_converter /app/out/ /var/www/html/xteink-wallpaper-
 COPY --from=film_format_converter /app/out/ /var/www/html/film-format-converter/
 COPY --from=kilo_credit_calculator /app/out/ /var/www/html/kilo-credit-calculator/
 COPY --from=lightbox /app/out/ /var/www/html/lightbox/
+COPY --from=memory_card_shots_estimator /app/out/ /var/www/html/memory-card-shots-estimator/
 
 USER 101

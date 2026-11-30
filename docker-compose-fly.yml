@@ -1,4 +1,5 @@
 services:
+  # The nginx image includes Image Utils, Memory Card Shots Estimator, and the other static apps.
   www:
     build:
       context: .

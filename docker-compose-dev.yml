@@ -10,6 +10,8 @@ services:
     ports:
       - "8080:8080"
     depends_on:
+      image-utils:
+        condition: service_started
       memory-card-shots-estimator:
         condition: service_started
     networks:
@@ -23,7 +25,7 @@ services:
       - "tools_yaml-formatter:/var/www/html/yaml-formatter:ro"
       - "tools_ocr:/var/www/html/ocr:ro"
       - "tools_emoji-identifier:/var/www/html/emoji-identifier:ro"
-      - "tools_exiftools:/var/www/html/exiftools:ro"
+      - "tools_image-utils:/var/www/html/image-utils:ro"
       - "tools_ghissue2md:/var/www/html/ghissue2md:ro"
       - "tools_graphviz-visualizer:/var/www/html/graphviz-visualizer:ro"
       - "tools_link-extractor:/var/www/html/link-extractor:ro"
@@ -262,15 +264,15 @@ services:
       - tools_emoji-identifier:/app/out
     command: ["sleep", "5"]
 
-  exiftools:
-    container_name: tools_exiftools
+  image-utils:
+    container_name: tools_image-utils
     profiles: ["build"]
     build:
-      context: ./apps/exiftools
+      context: ./apps/image-utils
       dockerfile: Dockerfile
-    image: tools_exiftools:latest
+    image: tools_image-utils:latest
     volumes:
-      - tools_exiftools:/app/out
+      - tools_image-utils:/app/out
     command: ["sleep", "5"]
 
   ghissue2md:
@@ -467,7 +469,7 @@ volumes:
   tools_yaml-formatter:
   tools_ocr:
   tools_emoji-identifier:
-  tools_exiftools:
+  tools_image-utils:
   tools_ghissue2md:
   tools_graphviz-visualizer:
   tools_link-extractor:

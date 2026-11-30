@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T18:54:06.949900Z",
+  "generated_at": "2026-11-30T18:03:08.771043Z",
   "total_apps": 31,
   "apps": [
     {
@@ -124,26 +124,6 @@
       }
     },
     {
-      "name": "exiftools",
-      "title": "exiftools",
-      "description": "Extract and view EXIF metadata from image files, including GPS coordinates and other embedded image data. This tool allows you to upload an image and instantly retrieve detailed information such as geolocation data, camera settings, and timestamps stored within the file. The viewer displays GPS coordinates in decimal format when available and presents all extracted metadata in a structured, readable format.",
-      "tags": [
-        "Exif"
-      ],
-      "url": "/exiftools",
-      "credits": [
-        {
-          "name": "simonw",
-          "url": "https://github.com/simonw"
-        }
-      ],
-      "has_credits": true,
-      "author": {
-        "name": "simonw",
-        "url": "https://github.com/simonw"
-      }
-    },
-    {
       "name": "film-format-converter",
       "title": "Lens Focal Length Equivalence Converter",
       "description": "Calculate equivalent focal lengths when moving lenses between camera systems, film formats, and video sensor sizes. This converter uses diagonal crop factor calculations to maintain identical field of view across different sensor dimensions.",
@@ -232,6 +212,55 @@
       "url": "/homepage",
       "credits": [],
       "has_credits": false
+    },
+    {
+      "name": "image-utils",
+      "title": "Image Utils",
+      "description": "Read EXIF metadata, crop social media cards, render SVG files, compare image sizes and quality, and redact photos. The browser processes images locally.",
+      "tags": [
+        "Images",
+        "Svg",
+        "Photo Editing",
+        "Exif"
+      ],
+      "url": "/image-utils",
+      "credits": [
+        {
+          "name": "EXIF Data Viewer",
+          "url": "https://github.com/simonw/tools/blob/main/exif.html",
+          "description": "",
+          "category": "Original tools"
+        },
+        {
+          "name": "Social Media Card Cropper",
+          "url": "https://github.com/simonw/tools/blob/main/social-media-cropper.html",
+          "description": "",
+          "category": "Original tools"
+        },
+        {
+          "name": "SVG Render",
+          "url": "https://github.com/simonw/tools/blob/main/svg-render.html",
+          "description": "",
+          "category": "Original tools"
+        },
+        {
+          "name": "Image Resize and Quality Comparison",
+          "url": "https://github.com/simonw/tools/blob/main/image-resize-quality.html",
+          "description": "",
+          "category": "Original tools"
+        },
+        {
+          "name": "Photo Scrubber",
+          "url": "https://github.com/simonw/tools/blob/main/photo-scrubber.html",
+          "description": "",
+          "category": "Original tools"
+        }
+      ],
+      "has_credits": true,
+      "author": {
+        "name": "Simon Willison",
+        "url": "https://github.com/simonw"
+      }
     },
     {
       "name": "json-utils",
