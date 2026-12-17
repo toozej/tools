@@ -1,6 +1,6 @@
 module bingo-creator
 
-go 1.27.4
+go 1.27.5
 
 require github.com/maxence-charriere/go-app/v10 v10.1.11
 

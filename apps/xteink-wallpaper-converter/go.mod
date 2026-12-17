@@ -1,6 +1,6 @@
 module xteink-wallpaper-converter
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/anthonynsimon/bild v0.17.1

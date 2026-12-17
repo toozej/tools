@@ -18,7 +18,7 @@ APP ?=
 REPO_URL := https://github.com/toozej/tools
 
 # Use the pinned Go toolchain unless an app requires a newer version.
-GO_VERSION := 1.27.4
+GO_VERSION := 1.27.5
 GO_CMD := GOTOOLCHAIN=go$(GO_VERSION)+auto go
 
 # Dependency lockfiles allowed to be committed after update-deps
