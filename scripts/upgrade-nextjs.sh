@@ -287,7 +287,7 @@ update_package_json() {
     cd "$app_dir"
 
     bun add "next@^${NEXTJS_VERSION}" "react@^${REACT_VERSION}" "react-dom@^${REACT_VERSION}"
-    bun add -d "eslint-config-next@^${NEXTJS_VERSION}"
+    bun update oxlint typescript
 
     if grep -q '"dependencies": *"\^0\.0\.1"' package.json 2>/dev/null; then
         log_warn "Removing spurious 'dependencies' package from $app"
@@ -330,10 +330,14 @@ verify_app() {
     fi
 
     log_info "  Running tests..."
+    local test_command=(bun test)
+    if grep -Eq '^[[:space:]]*"test"[[:space:]]*:' package.json; then
+        test_command=(bun run test)
+    fi
     test_count=$(find . -type f \( -name "*.test.ts" -o -name "*.test.tsx" -o -name "*.spec.ts" -o -name "*.spec.tsx" \) -not -path "*/node_modules/*" | wc -l)
     if [ "$test_count" -eq 0 ]; then
         log_success "  No tests found, skipping"
-    elif ! bun test >> "$LOG_FILE" 2>&1; then
+    elif ! "${test_command[@]}" >> "$LOG_FILE" 2>&1; then
         log_error "  Tests failed for $app"
         ((errors++))
     else

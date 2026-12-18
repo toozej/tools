@@ -29,7 +29,7 @@ export function extractUsername(input: string): string | null {
       }
     }
     return null;
-  } catch (error) {
+  } catch {
     // Not a valid URL, check if it might contain a lomography homes path
     const match = trimmed.match(/https?:\/\/[^/]*lomography\.com\/(?:[^/]*\/)*homes\/([a-zA-Z0-9_-]+)/);
     if (match) {

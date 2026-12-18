@@ -113,7 +113,7 @@ export default function YamlValidator() {
 
         {/* Output Section */}
         <div className="space-y-4">
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label htmlFor="yaml-output" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
             Output
           </label>
           {validationError && (
@@ -123,6 +123,7 @@ export default function YamlValidator() {
             </div>
           )}
           <textarea
+            id="yaml-output"
             value={formattedYaml}
             readOnly
             className="w-full h-64 p-3 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-sm bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"

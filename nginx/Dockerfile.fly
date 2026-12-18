@@ -18,7 +18,7 @@ RUN bun install --frozen-lockfile
 FROM node:26-alpine AS homepage
 WORKDIR /app
 COPY --from=homepage_dependencies /app/node_modules ./node_modules
-COPY apps/homepage/eslint.config.mjs ./
+COPY apps/homepage/.oxlintrc.json ./
 COPY apps/homepage/next.config.ts ./
 COPY apps/homepage/postcss.config.mjs ./
 COPY apps/homepage/tsconfig.json ./

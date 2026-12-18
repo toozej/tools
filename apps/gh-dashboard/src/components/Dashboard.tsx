@@ -45,21 +45,21 @@ function WorkflowStatusIcon({ run }: { run: RepoStatus["mainWorkflowRun"] }) {
 
   const icons = {
     success: (
-      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-green-500 hover:text-green-600" title="Passed">
+      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-green-500 hover:text-green-600" title="Passed" aria-label="View passed workflow run">
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
         </svg>
       </a>
     ),
     failure: (
-      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-red-500 hover:text-red-600" title="Failed">
+      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-red-500 hover:text-red-600" title="Failed" aria-label="View failed workflow run">
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
         </svg>
       </a>
     ),
     running: (
-      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-yellow-500 hover:text-yellow-600" title="Running">
+      <a href={run.html_url} target="_blank" rel="noopener noreferrer" className="text-yellow-500 hover:text-yellow-600" title="Running" aria-label="View running workflow run">
         <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
@@ -119,6 +119,7 @@ export default function Dashboard() {
 
   // Get username from URL after hydration
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- Read the browser URL after hydration.
     setUsername(new URLSearchParams(window.location.search).get("username") || "");
     setIsHydrated(true);
   }, []);
@@ -180,6 +181,7 @@ export default function Dashboard() {
       const interval = setInterval(updateTimer, 1000);
       return () => clearInterval(interval);
     } else {
+      // oxlint-disable-next-line react/set-state-in-effect -- Clear the timer when the rate limit resets.
       setRateLimitTimer(null);
     }
   }, [state.rateLimit.remaining, state.rateLimit.reset]);
@@ -552,10 +554,10 @@ export default function Dashboard() {
                 <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                   {sortedRepos.map((repoStatus) => (
                     <tr key={repoStatus.repo.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                      <td className="px-4 py-4 whitespace-nowrap">
+                      <th scope="row" className="px-4 py-4 whitespace-nowrap text-left font-normal" aria-label={repoStatus.repo.full_name}>
                         <div className="flex items-center">
                           <div className="flex-shrink-0 h-10 w-10 relative">
-                            <a href={repoStatus.repo.html_url} target="_blank" rel="noopener noreferrer">
+                            <a href={repoStatus.repo.html_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${repoStatus.repo.full_name}`}>
                               <Image
                                 className="rounded-full"
                                 src={repoStatus.repo.owner.avatar_url}
@@ -581,7 +583,7 @@ export default function Dashboard() {
                             )}
                           </div>
                         </div>
-                      </td>
+                      </th>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2" title={`Build status: ${repoStatus.buildStatus}`}>
                           <StatusIcon status={repoStatus.buildStatus} />

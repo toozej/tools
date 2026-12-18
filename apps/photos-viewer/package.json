@@ -6,10 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "oxlint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "node ./scripts/run-vitest.mjs run",
+    "test:watch": "node ./scripts/run-vitest.mjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -19,15 +19,14 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "eslint": "^10",
-    "eslint-config-next": "^16.4.6",
     "jsdom": "^31.0.1",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4",
-    "typescript": "^7",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.1"
   },
   "dependencies": {
-    "next": "^16.4.6",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

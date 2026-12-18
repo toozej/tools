@@ -74,6 +74,20 @@ function createMockResponse(
 }
 
 describe("github.ts", () => {
+  let originalToken: string | undefined;
+
+  beforeEach(() => {
+    originalToken = process.env.GITHUB_TOKEN;
+  });
+
+  afterEach(() => {
+    if (originalToken === undefined) {
+      delete process.env.GITHUB_TOKEN;
+    } else {
+      process.env.GITHUB_TOKEN = originalToken;
+    }
+  });
+
   describe("token management", () => {
     test("isTokenEnabled returns true by default", () => {
       expect(isTokenEnabled()).toBe(true);
@@ -156,7 +170,6 @@ describe("github.ts", () => {
 
     beforeEach(() => {
       // Enable token for tests to bypass rate limit checks
-      const originalToken = process.env.GITHUB_TOKEN;
       process.env.GITHUB_TOKEN = "test-token";
       enableToken();
 
@@ -168,7 +181,6 @@ describe("github.ts", () => {
 
     afterEach(() => {
       globalThis.fetch = originalFetch;
-      delete process.env.GITHUB_TOKEN;
     });
 
     test("getUserRepos calls correct endpoint", async () => {
@@ -480,14 +492,12 @@ describe("github.ts", () => {
     let fetchMock: ReturnType<typeof mock>;
 
     beforeEach(() => {
-      const originalToken = process.env.GITHUB_TOKEN;
       process.env.GITHUB_TOKEN = "test-token";
       enableToken();
     });
 
     afterEach(() => {
       globalThis.fetch = originalFetch;
-      delete process.env.GITHUB_TOKEN;
     });
 
     test("throws on 401 response", async () => {
@@ -589,14 +599,12 @@ describe("github.ts", () => {
     let fetchMock: ReturnType<typeof mock>;
 
     beforeEach(() => {
-      const originalToken = process.env.GITHUB_TOKEN;
       process.env.GITHUB_TOKEN = "test-token";
       enableToken();
     });
 
     afterEach(() => {
       globalThis.fetch = originalFetch;
-      delete process.env.GITHUB_TOKEN;
     });
 
     test("caches responses and returns cached data on second call", async () => {
@@ -634,7 +642,6 @@ describe("github.ts", () => {
 
     afterEach(() => {
       globalThis.fetch = originalFetch;
-      delete process.env.GITHUB_TOKEN;
     });
 
     test("includes Authorization header when token is set", async () => {
@@ -645,7 +652,7 @@ describe("github.ts", () => {
       globalThis.fetch = fetchMock as unknown as typeof fetch;
 
       // Use a unique endpoint to avoid cache hits from prior tests
-      const result = await getUserRepos("auth-test-user");
+      await getUserRepos("auth-test-user");
 
       expect(fetchMock).toHaveBeenCalled();
       const callArgs = fetchMock.mock.calls[0];

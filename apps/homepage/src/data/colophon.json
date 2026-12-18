@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:03:08.771043Z",
+  "generated_at": "2026-12-18T21:38:31.887643Z",
   "total_apps": 31,
   "apps": [
     {
@@ -447,7 +447,8 @@
       "tags": [
         "Docker",
         "Oauth",
-        "Bun"
+        "Bun",
+        "Node.Js"
       ],
       "url": "/photos-viewer",
       "credits": [],
@@ -532,6 +533,8 @@
       "description": "An SVG dependency graph with pan and zoom. A module/resource tree with search and action filters. Details for every resource: action, provider, action reason, source location, dependencies, dependents, planned values, and changed attributes. One-hop and two-hop focus modes for tracing impact outward or inward from a resource. Existing unchanged resources from plannedvalues, and resources only present in priorstate when they are being removed. Sensitive values redacted before the frontend receives the graph data. The server binds to loopback by default.",
       "tags": [
         "Go",
+        "Bun",
+        "Node.Js",
         "Json"
       ],
       "url": "/tfgr",
@@ -613,6 +616,8 @@
         "Tailwind Css",
         "Typescript",
         "Docker",
+        "Bun",
+        "Node.Js",
         "Readability",
         "Speechsynthesis"
       ],

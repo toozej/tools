@@ -27,7 +27,7 @@ export function ImageWithRetry({
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setCurrentSrc(src);
     setRetryCount(0);
     setFailed(false);
@@ -49,16 +49,16 @@ export function ImageWithRetry({
 
   if (failed) {
     return (
-      <div
+      <span
         className={`${className ?? ''} flex items-center justify-center bg-neutral-700 text-neutral-400 text-xs`}
       >
         Failed to load
-      </div>
+      </span>
     );
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
+    // oxlint-disable-next-line nextjs/no-img-element
     <img
       key={src}
       src={currentSrc}
@@ -85,7 +85,7 @@ export function FeedImage({
   onResolveFullsize?: (img: PhotoEntry) => void;
 }) {
   const src = fullsizeUrl ?? img.thumbnail;
-  const elRef = useRef<HTMLDivElement>(null);
+  const elRef = useRef<HTMLButtonElement>(null);
   const resolvedRef = useRef(false);
 
   useEffect(() => {
@@ -108,24 +108,26 @@ export function FeedImage({
   }, [img, fullsizeUrl, onResolveFullsize]);
 
   return (
-    <div
+    <button
       ref={elRef}
-      className="bg-neutral-800 rounded-lg overflow-hidden cursor-pointer"
+      type="button"
+      className="block w-full bg-neutral-800 rounded-lg overflow-hidden cursor-pointer"
+      aria-label={`Open ${img.title ?? `photo ${index + 1}`}`}
       onClick={onClick}
     >
-      <div className="w-full flex items-center justify-center bg-black">
+      <span className="w-full flex items-center justify-center bg-black">
         <ImageWithRetry
           src={src}
           alt={img.title ?? `Photo ${index + 1}`}
           className="w-full h-auto max-h-[90vh] object-contain"
           loading="lazy"
         />
-      </div>
-      <div className="px-4 py-2 text-sm text-neutral-400 flex items-center justify-between">
+      </span>
+      <span className="px-4 py-2 text-sm text-neutral-400 flex items-center justify-between">
         <span>{index + 1}</span>
         {fullsizeUrl && <span className="text-green-500">Full size</span>}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }
 
@@ -146,23 +148,39 @@ export function Lightbox({
   onNext: () => void;
   getImageUrl: (img: PhotoEntry) => string;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const photo = images[lightboxIndex];
   const fullsize = fullsizeUrls.get(photo.photoPage) ?? photo.fullsize;
   const sourcePage = photo.photoPage.startsWith('/homes/')
     ? `https://www.lomography.com${photo.photoPage}`
     : photo.photoPage;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose();
       if (event.key === 'ArrowLeft') onPrev();
       if (event.key === 'ArrowRight') onNext();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose, onPrev, onNext]);
+  }, [onPrev, onNext]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Full screen photo" className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-2 sm:p-4">
+    <dialog
+      ref={dialogRef}
+      aria-label="Full screen photo"
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-black/90 z-50 open:flex items-center justify-center p-2 sm:p-4 backdrop:bg-transparent"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
       <button
         onClick={onClose}
         aria-label="Close photo"
@@ -171,7 +189,7 @@ export function Lightbox({
         ×
       </button>
       <div className="relative w-full max-w-6xl max-h-full flex items-center justify-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* oxlint-disable-next-line nextjs/no-img-element */}
         <img
           src={getImageUrl(images[lightboxIndex])}
           alt={photo.title ?? `Photo ${lightboxIndex + 1}`}
@@ -202,7 +220,7 @@ export function Lightbox({
           →
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -217,14 +235,8 @@ export function useFullsizeResolver() {
 
   const CONCURRENCY = 2;
   const MAX_RETRIES = 5;
-  const BASE_DELAY = 1000;
   const REQUEST_GAP = 500;
   const RATE_LIMIT_COOLDOWN = 5000;
-
-  function backoff(photoId: string): number {
-    const count = retryCountsRef.current.get(photoId) ?? 0;
-    return Math.min(BASE_DELAY * Math.pow(2, count), 30000) * (0.5 + Math.random());
-  }
 
   const processNextRef = useRef<() => void>(() => {});
 

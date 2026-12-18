@@ -32,7 +32,7 @@ export default function AlbumPage() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
 
-  const { fullsizeUrls, resolveFullsize, clearFullsize } =
+  const { fullsizeUrls, resolveFullsize } =
     useFullsizeResolver();
 
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -191,10 +191,12 @@ export default function AlbumPage() {
           {viewMode === 'grid' ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-4">
               {displayImages.map((img, index) => (
-                <div
+                <button
                   key={img.thumbnail}
+                  type="button"
                   className="aspect-square rounded-lg overflow-hidden bg-neutral-700 cursor-pointer transition-transform hover:scale-105"
                   onClick={() => openLightbox(index)}
+                  aria-label={`Open ${img.title ?? `photo ${index + 1}`}`}
                 >
                   <ImageWithRetry
                     src={img.thumbnail}
@@ -202,7 +204,7 @@ export default function AlbumPage() {
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                </div>
+                </button>
               ))}
             </div>
           ) : (

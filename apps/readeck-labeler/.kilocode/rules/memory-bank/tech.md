@@ -6,7 +6,7 @@
 | ------------ | ------- | ------------------------------- |
 | Next.js      | 16.x    | React framework with App Router |
 | React        | 19.x    | UI library                      |
-| TypeScript   | 5.9.x   | Type-safe JavaScript            |
+| TypeScript   | 7.x     | Type-safe JavaScript            |
 | Tailwind CSS | 4.x     | Utility-first CSS               |
 | Bun          | Latest  | Package manager & runtime       |
 
@@ -24,7 +24,7 @@ bun install        # Install dependencies
 bun dev            # Start dev server (http://localhost:3000)
 bun build          # Production build
 bun start          # Start production server
-bun lint           # Run ESLint
+bun lint           # Run Oxlint
 bun typecheck      # Run TypeScript type checking
 ```
 
@@ -46,10 +46,10 @@ bun typecheck      # Run TypeScript type checking
 - Uses `@tailwindcss/postcss` plugin
 - CSS-first configuration (v4 style)
 
-### ESLint (`eslint.config.mjs`)
+### Oxlint (`.oxlintrc.json`)
 
-- Uses `eslint-config-next`
-- Flat config format
+- Enables the Next.js, React, TypeScript, import, and accessibility plugins.
+- Uses JSON configuration.
 
 ## Key Dependencies
 
@@ -67,14 +67,13 @@ bun typecheck      # Run TypeScript type checking
 
 ```json
 {
-  "typescript": "^5.9.3",
+  "typescript": "^7.1.2",
   "@types/node": "^24.10.2",
   "@types/react": "^19.2.7",
   "@types/react-dom": "^19.2.3",
   "@tailwindcss/postcss": "^4.1.17",
   "tailwindcss": "^4.1.17",
-  "eslint": "^9.39.1",
-  "eslint-config-next": "^16.0.0"
+  "oxlint": "^1.98.0"
 }
 ```
 
@@ -88,7 +87,7 @@ bun typecheck      # Run TypeScript type checking
 ├── next.config.ts          # Next.js configuration
 ├── tsconfig.json           # TypeScript configuration
 ├── postcss.config.mjs      # PostCSS (Tailwind) config
-├── eslint.config.mjs       # ESLint configuration
+├── .oxlintrc.json         # Oxlint configuration
 ├── public/                 # Static assets
 │   └── .gitkeep
 └── src/                    # Source code

@@ -1,0 +1,36 @@
+{
+  "plugins": [
+    "eslint"
+  ],
+  "categories": {
+    "correctness": "off"
+  },
+  "rules": {
+    "no-undef": "error",
+    "no-unused-vars": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "cmd/tfgr/web/**/*.js"
+      ],
+      "globals": {
+        "SVGElement": "readonly",
+        "HTMLInputElement": "readonly",
+        "HTMLSelectElement": "readonly",
+        "HTMLTextAreaElement": "readonly",
+        "console": "readonly",
+        "document": "readonly",
+        "fetch": "readonly"
+      }
+    },
+    {
+      "files": [
+        "src/**/*.js"
+      ],
+      "globals": {
+        "URL": "readonly"
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Users describe what they want to build to an AI assistant, which then expands th
 - Modern Next.js 16 setup with App Router
 - TypeScript for type safety
 - Tailwind CSS 4 for styling
-- ESLint for code quality
+- Oxlint for code quality
 - Clean, minimal starting structure
 - Bun as package manager
 

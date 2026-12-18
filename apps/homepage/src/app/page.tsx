@@ -100,6 +100,7 @@ export default function Home() {
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
                     className="absolute inset-y-0 right-0 pr-4 flex items-center"
                   >
                     <svg

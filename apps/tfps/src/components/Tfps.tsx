@@ -447,15 +447,18 @@ export default function Tfps() {
                 <ul className="space-y-2">
                   {changes.map((change, index) => {
                     const isExpanded = expandedChanges.has(change.address);
-                    const hasDetails = change.before || change.after;
+                    const hasDetails = Boolean(change.before || change.after);
+                    const ChangeRow = hasDetails ? 'button' : 'div';
                     const changedKeys = hasDetails ? getChangedKeys(change.before, change.after) : new Set<string>();
                     
                     return (
                       <li key={`${change.address}-${index}`} className="space-y-0">
                         {/* Clickable row */}
-                        <div
-                          onClick={() => hasDetails && toggleExpanded(change.address)}
-                          className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
+                        <ChangeRow
+                          type={hasDetails ? 'button' : undefined}
+                          onClick={hasDetails ? () => toggleExpanded(change.address) : undefined}
+                          aria-expanded={hasDetails ? isExpanded : undefined}
+                          className={`flex w-full items-center gap-3 p-3 rounded-xl text-left transition-colors ${
                             hasDetails ? 'cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700' : ''
                           } ${
                             change.isDestructive
@@ -481,7 +484,7 @@ export default function Tfps() {
                           <code className="ml-auto text-sm text-slate-500 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">
                             {change.address}
                           </code>
-                        </div>
+                        </ChangeRow>
                         
                         {/* Expandable details panel */}
                         {isExpanded && hasDetails && (

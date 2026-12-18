@@ -17,6 +17,12 @@ This application allows users to input a URL and have the webpage read aloud usi
 - API Routes: Text extraction and TTS generation
 - Dependencies: @mozilla/readability, jsdom
 
+## Development
+
+Run `bun install` to install the dependencies. Run `bun run dev` for local development or `bun run build` for a production build.
+
+The Next.js commands use Node.js 26, which matches the Docker image and meets jsdom's runtime requirements. The commands use npm to obtain Node.js 26 in its local cache.
+
 ## Environment Variables
 
 Configure TTS settings using these environment variables:

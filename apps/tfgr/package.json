@@ -2,13 +2,14 @@
   "name": "tfgr",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "lint": "eslint",
+    "lint": "oxlint cmd/tfgr/web src",
     "typecheck": "node --check cmd/tfgr/web/app.js && node --check src/app.test.js",
-    "test": "bun test"
+    "test": "npm exec --yes --package=node@26 -- node --test src/app.test.js"
   },
   "devDependencies": {
-    "eslint": "^10.16.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.98.0"
   }
 }

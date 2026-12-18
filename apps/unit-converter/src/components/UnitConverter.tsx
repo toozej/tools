@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import convert, { type Unit } from 'convert-units';
-import { unitMap, volumeUnits, parseInput } from '@/lib/converter-utils';
+import { parseInput } from '@/lib/converter-utils';
 
 const unitOptions = [
   { label: 'Milliliter (ml)', value: 'ml' },

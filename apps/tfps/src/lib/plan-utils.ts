@@ -71,7 +71,7 @@ export function parseJsonPlan(json: PlanOutput): ParsedChange[] {
       continue;
     }
 
-    const moduleMatch = rc.address.match(/^module\.([^\.]+)/);
+    const moduleMatch = rc.address.match(/^module\.([^.]+)/);
     const resourceModule = moduleMatch ? `module.${moduleMatch[1]}` : 'root';
 
     changes.push({
@@ -96,7 +96,7 @@ export function parseTextPlan(text: string): ParsedChange[] {
 
   const planPattern = /^(\s*)#?\s*(.+?)\s+will be (created|updated|destroyed|replaced)/i;
   const actionPattern = /^(\s*)([+-~])\s+(?:resource\s+)?"?([^"\s]+)"?\s+"([^"]+)"/i;
-  const modulePattern = /module\.([^\.]+)/;
+  const modulePattern = /module\.([^.]+)/;
 
   let currentModule = 'root';
 

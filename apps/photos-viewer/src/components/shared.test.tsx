@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import { vi, expect, describe, test } from 'vitest';
@@ -7,7 +7,41 @@ import {
   SortSelector,
   shuffleArray,
   ImageWithRetry,
+  FeedImage,
+  Lightbox,
 } from '../components/shared';
+
+describe('Photo controls', () => {
+  const photo = { thumbnail: '/photo.jpg', photoPage: '/homes/artist/photos/1', title: 'Sample photo' };
+
+  test('opens a feed photo using the keyboard', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(<FeedImage img={photo} index={0} onClick={onClick} />);
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Open Sample photo' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  test('opens a native dialog and handles its cancel event', async () => {
+    const onClose = vi.fn();
+    const onNext = vi.fn();
+    const onPrev = vi.fn();
+    render(<Lightbox images={[photo]} lightboxIndex={0} fullsizeUrls={new Map()} onClose={onClose} onPrev={onPrev} onNext={onNext} getImageUrl={(image) => image.thumbnail} />);
+
+    const dialog = screen.getByRole('dialog', { name: 'Full screen photo' });
+    expect(dialog).toHaveAttribute('open');
+    expect(dialog.tagName).toBe('DIALOG');
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' });
+    fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
+    expect(onNext).toHaveBeenCalledOnce();
+    expect(onPrev).toHaveBeenCalledOnce();
+    fireEvent(dialog, new Event('cancel', { cancelable: true }));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+});
 
 describe('ViewModeToggle', () => {
   test('renders Feed and Grid buttons', () => {

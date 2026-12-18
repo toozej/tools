@@ -4,7 +4,7 @@
 !apps/homepage/
 !apps/homepage/package.json
 !apps/homepage/bun.lock
-!apps/homepage/eslint.config.mjs
+!apps/homepage/.oxlintrc.json
 !apps/homepage/next.config.ts
 !apps/homepage/postcss.config.mjs
 !apps/homepage/tsconfig.json

@@ -3,8 +3,6 @@ import {
   calculateBonusPercentage,
   PLAN_PRICES,
   calculateProjection,
-  type Plan,
-  type BillingCycle,
 } from "../credit-calculator-utils";
 
 describe("calculateBonusPercentage", () => {

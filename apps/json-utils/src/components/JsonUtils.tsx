@@ -264,10 +264,11 @@ export default function JsonUtils() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left Panel */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label htmlFor="json-input" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
             {isDiffMode ? 'JSON 1 (Original)' : 'Input'}
           </label>
           <textarea
+            id="json-input"
             value={leftInput}
             onChange={(e) => setLeftInput(e.target.value)}
             className="w-full h-80 p-3 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
@@ -277,11 +278,12 @@ export default function JsonUtils() {
 
         {/* Right Panel */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label htmlFor="json-output" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
             {isDiffMode ? 'JSON 2 (Modified)' : 'Output'}
           </label>
           {isDiffMode ? (
             <textarea
+              id="json-output"
               value={rightInput}
               onChange={(e) => setRightInput(e.target.value)}
               className="w-full h-80 p-3 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
@@ -290,6 +292,7 @@ export default function JsonUtils() {
           ) : (
             <div className="relative">
               <textarea
+                id="json-output"
                 value={output}
                 readOnly
                 className="w-full h-80 p-3 border border-slate-300 dark:border-slate-600 rounded-lg font-mono text-sm bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
@@ -310,9 +313,9 @@ export default function JsonUtils() {
 
       {/* Diff Output (when in diff mode) */}
       {isDiffMode && output && (
-        <div className="space-y-2">
+        <section aria-labelledby="diff-result-heading" className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Diff Result</label>
+            <h2 id="diff-result-heading" className="block text-sm font-medium text-slate-700 dark:text-slate-300">Diff Result</h2>
             <button
               onClick={copyToClipboard}
               className="px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white text-sm rounded-lg transition-colors"
@@ -327,7 +330,7 @@ export default function JsonUtils() {
           }`}>
             {output}
           </pre>
-        </div>
+        </section>
       )}
 
       {/* Error Display */}

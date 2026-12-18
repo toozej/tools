@@ -166,5 +166,5 @@ The project is configured for static export. The `dist/` folder contains all fil
 | `bun dev` | Start development server |
 | `bun run build` | Create production build |
 | `bun start` | Start production server |
-| `bun lint` | Run ESLint |
+| `bun lint` | Run Oxlint |
 | `bun typecheck` | Run TypeScript type checking |

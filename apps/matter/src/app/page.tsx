@@ -264,7 +264,23 @@ function BorderControls({ settings, onChange }: { settings: BorderSettings; onCh
 }
 
 function RangeControl({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (value: number) => void; }) {
-  return <label className="mb-4 block text-slate-300"><span className="mb-2 flex justify-between text-sm"><span>{label}</span><span>{value}px</span></span><input type="range" min="0" max={max} value={value} onChange={(event) => onChange(Number(event.target.value))} className="w-full accent-blue-500" /></label>;
+  return (
+    <label aria-label={label} className="mb-4 block text-slate-300">
+      <span className="mb-2 flex justify-between text-sm">
+        <span>{label}</span>
+        <span aria-hidden="true">{value}px</span>
+      </span>
+      <input
+        type="range"
+        min="0"
+        max={max}
+        value={value}
+        aria-valuetext={`${value} pixels`}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="w-full accent-blue-500"
+      />
+    </label>
+  );
 }
 
 function ColorControl({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void; }) {

@@ -45,7 +45,7 @@ export function sanitizeFilename(filename: string | undefined): string {
     return 'gist.txt';
   }
 
-  let sanitized = filename.replace(/[\/\\\0]/g, '');
+  let sanitized = filename.replace(/[/\\\0]/g, '');
   
   if (sanitized.length === 0) {
     return 'gist.txt';

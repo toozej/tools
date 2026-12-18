@@ -67,7 +67,7 @@ test("uses saved article text and adds generated labels", async () => {
 
 test("supports the Anthropic Messages response", async () => {
   globalThis.fetch = (async (_input, init) => {
-    expect((init?.headers as Record<string, string>)["anthropic-version"]).toBe("2023-06-01");
+    expect(new Headers(init?.headers).get("anthropic-version")).toBe("2023-06-01");
     expect(JSON.parse(String(init?.body)).max_tokens).toBe(256);
     return Response.json({ content: [{ type: "text", text: "gardening\nherbs" }] });
   }) as typeof fetch;

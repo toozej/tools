@@ -131,7 +131,7 @@ json-utils/
 | `bun dev` | Start development server |
 | `bun build` | Build for production |
 | `bun start` | Start production server |
-| `bun lint` | Run ESLint |
+| `bun lint` | Run Oxlint |
 | `bun typecheck` | Run TypeScript type checking |
 
 ## Browser Support

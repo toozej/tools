@@ -98,7 +98,12 @@ export default function Home() {
       {(step === "processing" || step === "complete") && <section className={card}>
         <h2 className="text-xl font-semibold">{step === "complete" ? "Labeling complete" : "Generating and applying labels"}</h2>
         <p aria-live="polite" className="mt-2 text-sm text-slate-600 dark:text-slate-400">{completed} of {bookmarks.length} processed. {successes} labeled. {completed - successes} failed.</p>
-        <div role="progressbar" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={bookmarks.length} aria-label="Bookmarks processed" className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full bg-indigo-600 transition-all" style={{ width: `${bookmarks.length ? completed / bookmarks.length * 100 : 100}%` }} /></div>
+        <progress
+          value={bookmarks.length ? completed : 1}
+          max={bookmarks.length || 1}
+          aria-label="Bookmarks processed"
+          className="mt-4 block h-2 w-full appearance-none overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-indigo-600 [&::-webkit-progress-value]:transition-all [&::-moz-progress-bar]:bg-indigo-600"
+        />
         <div className="mt-6 max-h-96 space-y-3 overflow-y-auto" aria-live="polite">{results.map((result) => <article key={result.bookmarkId} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"><h3 className="font-medium">{result.title || result.bookmarkId}</h3>{result.success ? <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-400">Applied: {result.labels.join(", ")}</p> : <p className="mt-1 text-sm text-rose-700 dark:text-rose-400">Failed: {result.error}</p>}</article>)}</div>
         {step === "complete" && <button className={`${primary} mt-6`} onClick={findBookmarks}>Find Unlabeled Bookmarks Again</button>}
       </section>}

@@ -236,8 +236,8 @@ build: ## Build a specific app locally (usage: make build APP=namehere)
 		fi; \
 	elif [ -f "apps/$(APP)/package.json" ]; then \
 		if grep -q '"next"' "apps/$(APP)/package.json"; then \
-			echo "Detected Next.js app, running bun install and Next.js with Node..."; \
-			cd apps/$(APP) && bun install --frozen-lockfile && ./node_modules/.bin/next build; \
+			echo "Detected Next.js app, running bun install and the app build command..."; \
+			cd apps/$(APP) && bun install --frozen-lockfile && bun run build; \
 		else \
 			echo "Detected JavaScript app, running bun install and bun run build..."; \
 			cd apps/$(APP) && bun install && bun run build; \

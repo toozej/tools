@@ -78,4 +78,8 @@ Plans may contain sensitive infrastructure information. Do not expose this serve
 
 ```sh
 go test ./...
+bun install
+bun run test
 ```
+
+The JavaScript tests use Node.js 26 and jsdom. The test command uses npm to obtain Node.js 26 in its local cache.

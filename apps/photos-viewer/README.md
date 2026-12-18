@@ -67,4 +67,6 @@ bun run typecheck
 
 `bun run test` runs once. Use `bun run test:watch` to rerun tests after file changes.
 
+The Vitest tests use Node.js 26. If the system has an older Node.js version, the test command uses npm to obtain Node.js 26 in its local cache.
+
 The Docker image includes Python 3 for the Lomography scripts. The app is a Next.js server behind nginx. Compose reads the old `apps/lomo-homes-viewer/app.env` file when it exists. It also reads `apps/photos-viewer/app.env`, which takes precedence. Both files are optional. Set source credentials in the service environment or the new env file. Never commit either file.

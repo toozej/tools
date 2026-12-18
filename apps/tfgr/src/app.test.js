@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, describe, test } from "node:test";
 import { JSDOM } from "jsdom";
 
 const webDirectory = new URL("../cmd/tfgr/web/", import.meta.url);
@@ -71,7 +72,6 @@ let dom;
 let window;
 
 beforeEach(async () => {
-  dom?.window.close();
   dom = new JSDOM(indexHTML, {
     url: "http://tfgr.test/tfgr/",
   });
@@ -107,7 +107,11 @@ beforeEach(async () => {
     window.HTMLSelectElement,
   );
   await new Promise((resolve) => window.setTimeout(resolve, 0));
-  expect(window.document.querySelectorAll(".graph-node")).toHaveLength(3);
+  assert.equal(window.document.querySelectorAll(".graph-node").length, 3);
+});
+
+afterEach(() => {
+  dom?.window.close();
 });
 
 function graphNode(address) {
@@ -138,9 +142,9 @@ function hideAction(action) {
 
 describe("graph interactions", () => {
   test("hides the empty graph overlay while resources are visible", () => {
-    expect(window.document.querySelector("#empty-graph").hidden).toBe(true);
-    expect(styles).toContain(".empty-graph[hidden]");
-    expect(styles).toContain("display: none;");
+    assert.equal(window.document.querySelector("#empty-graph").hidden, true);
+    assert.ok(styles.includes(".empty-graph[hidden]"));
+    assert.ok(styles.includes("display: none;"));
   });
 
   test("selects a resource after a normal pointer click", () => {
@@ -160,7 +164,7 @@ describe("graph interactions", () => {
     );
     node.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 
-    expect(selectedAddress()).toBe("aws_instance.api");
+    assert.equal(selectedAddress(), "aws_instance.api");
   });
 
   test("pans when dragging the graph background", () => {
@@ -186,7 +190,7 @@ describe("graph interactions", () => {
       new window.MouseEvent("pointerup", { bubbles: true }),
     );
 
-    expect(graphElement.getAttribute("viewBox")).not.toBe(before);
+    assert.notEqual(graphElement.getAttribute("viewBox"), before);
   });
 
   test("zooms around the pointer position", () => {
@@ -202,8 +206,8 @@ describe("graph interactions", () => {
 
     graphElement.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBe(true);
-    expect(graphElement.getAttribute("viewBox")).not.toBe(before);
+    assert.equal(event.defaultPrevented, true);
+    assert.notEqual(graphElement.getAttribute("viewBox"), before);
   });
 
   test("refits the graph after action filters change", () => {
@@ -226,37 +230,37 @@ describe("graph interactions", () => {
     graphElement.dispatchEvent(
       new window.MouseEvent("pointerup", { bubbles: true }),
     );
-    expect(graphElement.getAttribute("viewBox")).not.toStartWith("0 0 ");
+    assert.equal(graphElement.getAttribute("viewBox").startsWith("0 0 "), false);
 
     hideAction("update");
 
-    expect(window.document.querySelectorAll(".graph-node")).toHaveLength(2);
-    expect(window.document.querySelector("#empty-graph").hidden).toBe(true);
-    expect(graphElement.getAttribute("viewBox")).toStartWith("0 0 ");
+    assert.equal(window.document.querySelectorAll(".graph-node").length, 2);
+    assert.equal(window.document.querySelector("#empty-graph").hidden, true);
+    assert.ok(graphElement.getAttribute("viewBox").startsWith("0 0 "));
   });
 
   test("returns to the whole graph when filtering out the focus anchor", () => {
     select("aws_vpc.network");
     window.document.querySelector('[data-focus="one"]').click();
-    expect(window.document.querySelectorAll(".graph-node")).toHaveLength(2);
+    assert.equal(window.document.querySelectorAll(".graph-node").length, 2);
 
     hideAction("no change");
 
-    expect(window.document.querySelectorAll(".graph-node")).toHaveLength(2);
-    expect(
-      window.document.querySelector('[data-focus="all"]').classList,
-    ).toContain("is-active");
+    assert.equal(window.document.querySelectorAll(".graph-node").length, 2);
+    assert.ok(
+      window.document.querySelector('[data-focus="all"]').classList.contains("is-active"),
+    );
   });
 
   test("shows changed attributes with both values without collapsible controls", () => {
     select("aws_instance.api");
 
     const changes = window.document.querySelector("#details .changes");
-    expect(changes.textContent).toContain("instance_type");
-    expect(changes.textContent).toContain("t3.micro");
-    expect(changes.textContent).toContain("t3.small");
-    expect(changes.querySelectorAll("details")).toHaveLength(0);
-    expect(changes.querySelectorAll(".change")).toHaveLength(2);
+    assert.ok(changes.textContent.includes("instance_type"));
+    assert.ok(changes.textContent.includes("t3.micro"));
+    assert.ok(changes.textContent.includes("t3.small"));
+    assert.equal(changes.querySelectorAll("details").length, 0);
+    assert.equal(changes.querySelectorAll(".change").length, 2);
   });
 
   test("uses arrow keys to follow dependencies and dependents", () => {
@@ -268,8 +272,8 @@ describe("graph interactions", () => {
       key: "ArrowRight",
     });
     window.document.dispatchEvent(firstArrow);
-    expect(firstArrow.defaultPrevented).toBe(true);
-    expect(selectedAddress()).toBe("aws_instance.api");
+    assert.equal(firstArrow.defaultPrevented, true);
+    assert.equal(selectedAddress(), "aws_instance.api");
 
     window.document.dispatchEvent(
       new window.KeyboardEvent("keydown", {
@@ -278,7 +282,7 @@ describe("graph interactions", () => {
         key: "ArrowRight",
       }),
     );
-    expect(selectedAddress()).toBe("aws_instance.worker");
+    assert.equal(selectedAddress(), "aws_instance.worker");
 
     window.document.dispatchEvent(
       new window.KeyboardEvent("keydown", {
@@ -287,7 +291,7 @@ describe("graph interactions", () => {
         key: "ArrowLeft",
       }),
     );
-    expect(selectedAddress()).toBe("aws_instance.api");
+    assert.equal(selectedAddress(), "aws_instance.api");
   });
 
   test("does not navigate or scroll while typing in the resource search", () => {
@@ -300,7 +304,7 @@ describe("graph interactions", () => {
 
     search.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBe(false);
-    expect(selectedAddress()).toBeUndefined();
+    assert.equal(event.defaultPrevented, false);
+    assert.equal(selectedAddress(), undefined);
   });
 });

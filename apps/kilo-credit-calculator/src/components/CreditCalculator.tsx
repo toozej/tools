@@ -5,7 +5,6 @@ import {
   Plan,
   BillingCycle,
   PLAN_PRICES,
-  calculateBonusPercentage,
   calculateProjection,
 } from "@/lib/credit-calculator-utils";
 
@@ -45,8 +44,9 @@ export default function CreditCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-2">Plan</label>
+          <label htmlFor="plan" className="block text-sm font-medium mb-2">Plan</label>
           <select
+            id="plan"
             value={plan}
             onChange={(e) => setPlanAndClampUsage(e.target.value as Plan)}
             className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
@@ -57,10 +57,12 @@ export default function CreditCalculator() {
           </select>
         </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Billing Cycle</label>
+        <fieldset>
+          <legend className="block text-sm font-medium mb-2">Billing Cycle</legend>
           <div className="flex gap-2">
             <button
+              type="button"
+              aria-pressed={billingCycle === "monthly"}
               onClick={() => setBillingCycle("monthly")}
               className={`flex-1 px-3 py-2 rounded-lg border transition ${
                 billingCycle === "monthly"
@@ -71,6 +73,8 @@ export default function CreditCalculator() {
               Monthly
             </button>
             <button
+              type="button"
+              aria-pressed={billingCycle === "annual"}
               onClick={() => setBillingCycle("annual")}
               className={`flex-1 px-3 py-2 rounded-lg border transition ${
                 billingCycle === "annual"
@@ -81,13 +85,14 @@ export default function CreditCalculator() {
               Annual
             </button>
           </div>
-        </div>
+        </fieldset>
 
         <div>
-          <label className="block text-sm font-medium mb-2">
+          <label htmlFor="starting-credits" className="block text-sm font-medium mb-2">
             Starting Credits ($)
           </label>
           <input
+            id="starting-credits"
             type="number"
             min="0"
             value={startingCredits}
@@ -98,10 +103,11 @@ export default function CreditCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-2">
+          <label htmlFor="projection-period" className="block text-sm font-medium mb-2">
             Projection Period (months)
           </label>
           <input
+            id="projection-period"
             type="number"
             min="1"
             max="24"
@@ -113,11 +119,12 @@ export default function CreditCalculator() {
       </div>
 
        <div>
-         <label className="block text-sm font-medium mb-2">
+         <label htmlFor="monthly-usage" className="block text-sm font-medium mb-2">
            Monthly Credit Usage ($)
          </label>
          <div className="flex gap-2 items-center">
            <input
+             id="monthly-usage"
              type="range"
              min="0"
              max={PLAN_PRICES[plan] * 3}
@@ -127,6 +134,7 @@ export default function CreditCalculator() {
         className="flex-1"
       />
       <input
+        aria-label="Monthly credit usage in dollars"
         type="number"
         min="0"
         max={PLAN_PRICES[plan] * 3}

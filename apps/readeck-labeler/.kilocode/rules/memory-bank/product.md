@@ -6,7 +6,7 @@ Starting a new Next.js project involves boilerplate setup, configuration decisio
 
 ## Problems It Solves
 
-1. **Setup Time**: Eliminates boilerplate configuration (TypeScript, Tailwind, ESLint)
+1. **Setup Time**: Eliminates boilerplate configuration (TypeScript, Tailwind, Oxlint)
 2. **Decision Fatigue**: Pre-made choices for tooling and patterns
 3. **AI Context**: Memory bank provides persistent context for AI assistants
 4. **Extensibility**: Recipe system for adding common features
@@ -27,14 +27,14 @@ Starting a new Next.js project involves boilerplate setup, configuration decisio
 - **Zero to Feature Fast**: Get building immediately, no setup required
 - **AI-Friendly**: Memory bank and recipes make AI assistance effective
 - **Flexible Foundation**: Can become any type of application
-- **Best Practices Built-In**: TypeScript strict mode, ESLint, clean structure
+- **Best Practices Built-In**: TypeScript strict mode, Oxlint, clean structure
 
 ## What This Template Provides
 
 1. **Clean App Structure**: Single page ready for expansion
 2. **Type Safety**: Full TypeScript setup with strict mode
 3. **Modern Styling**: Tailwind CSS 4 ready to use
-4. **Code Quality**: ESLint configured
+4. **Code Quality**: Oxlint configured
 5. **Extensibility**: Recipe system for common features
 
 ## Integration Points

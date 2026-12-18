@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from "bun:test";
+import { describe, it, expect, vi } from "bun:test";
 import {
   applyOrientation,
   isRotatedOrientation,
@@ -12,7 +12,6 @@ describe("orientation utilities", () => {
       const ctx = {
         transform: vi.fn(),
       } as unknown as CanvasRenderingContext2D;
-      const originalTransform = ctx.transform;
       applyOrientation(ctx, 1, 100, 100);
       expect(ctx.transform).not.toHaveBeenCalled();
     });
