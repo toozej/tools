@@ -151,7 +151,7 @@ CI does not install unrelated development tools or update hook versions during v
 JavaScript app checks use Node.js 26 to match the container runtime and support the test dependencies.
 CI runs these tests and builds each Go Docker image to check its toolchain.
 CI blocks high and critical image findings when fixes are available.
-The Go images install Debian security updates for Expat, kernel headers, zlib, and Zstandard where those packages are present.
+The Go images upgrade all installed Debian packages in the `security` stage to apply available security fixes.
 CI and release builds pull current base images and rebuild each named `security` stage.
 These stages refresh Debian packages and Alpine OpenSSL packages without reusing cached package updates.
 Other build stages can use the build cache.

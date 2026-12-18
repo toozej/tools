@@ -23,8 +23,10 @@ RUN mkdir -p /app/out && cp -r bin/* /app/out/ && cp -r static /app/out/
 
 FROM builder AS security
 
-# Install patched Debian security packages and remove package metadata.
-RUN apt-get update && apt-get install -y --only-upgrade libexpat1 linux-libc-dev zlib1g zlib1g-dev libzstd1 && rm -rf /var/lib/apt/lists/*
+# Apply available Debian package updates and remove package metadata.
+RUN apt-get update \
+    && apt-get upgrade -y --with-new-pkgs --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 # The container will exit after copying files to the volume mount
