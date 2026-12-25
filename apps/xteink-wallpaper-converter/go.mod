@@ -13,7 +13,7 @@ require (
 	github.com/dsoprea/go-logging v0.0.0-20200710184922-b02d349568dd // indirect
 	github.com/dsoprea/go-utility/v2 v2.0.0-20221003172846-a3e1774ef349 // indirect
 	github.com/go-errors/errors v1.5.1 // indirect
-	github.com/golang/geo v0.0.0-20261218081236-70ef4d6e12e6 // indirect
+	github.com/golang/geo v0.0.0-20261223120245-6669d6810fe2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
